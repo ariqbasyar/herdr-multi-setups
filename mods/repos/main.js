@@ -6,7 +6,7 @@
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, TextareaState, Textarea } from "gpui-base";
-import { spaces, panes, focused, exec, appHome, readTextFile, home, theme, window, shared, setShared, checking, notify } from "herdr";
+import { spaces, panes, focused, run, exec, appHome, readTextFile, home, theme, window, shared, setShared, checking, notify } from "herdr";
 
 const SKIP = ["node_modules", ".venv", "venv", "Library", "vendor", "target", "dist", ".cache", ".next"];
 const HOME_RE = /^\/(home|Users)\/[^/]+\/?$/;
@@ -237,6 +237,23 @@ export default class Repos extends View {
     this.flash = { key: r.key, text };
   }
 
+  // Shows a file's diff in the shown tab's git-diff pane (the git-diff package):
+  // it is asked through shared "git-diff.open", then its pane is focused, or split in
+  // beside a terminal. The same hand-off the Git panel package makes.
+  openDiff(r, sec, f) {
+    const space = spaces().find((x) => x.active);
+    const fo = focused();
+    const tab = (fo && fo.space === space?.id ? fo.tab : null) ?? (space?.tabs.find((t) => t.active) ?? space?.tabs[0])?.id;
+    if (!tab) return;
+    const here = panes().filter((p) => p.tab === tab);
+    const there = here.find((p) => p.mod === "git-diff");
+    const beside = here.find((p) => p.pane === fo?.pane) ?? here.find((p) => p.terminal) ?? here[0];
+    if (!there && !beside) return;
+    setShared("git-diff.open", { tab, root: r.path, on: r.on ?? null, source: { kind: "work" }, path: f.path, group: sec.id === "staged" ? "staged" : "unstaged", at: Date.now() });
+    if (there) run("pane.focus", { pane: there.pane });
+    else run("pane.split", { pane: beside.pane, direction: "right", mod: "git-diff", props: { tab } });
+  }
+
   // stage | unstage | discard one path (a file) of a repo.
   act(cx, r, op, path, section) {
     const sec = op === "discard" ? [] : ["--section", section];
@@ -350,7 +367,8 @@ export default class Repos extends View {
     const staged = sec.id === "staged";
     const color = t[LETTER[f.letter] ?? "muted"] ?? t.muted;
     return h_flex().id(`row-${id}`).h(24).pl(24).pr(8).items_center().gap(6).hover((e) => e.bg(t.hover))
-      .child(h_flex().flex_1().min_w(0).gap(6).items_center().overflow_hidden()
+      .child(h_flex().id(`open-${id}`).flex_1().min_w(0).gap(6).items_center().overflow_hidden().cursor_pointer()
+        .on_click(() => this.openDiff(r, sec, f))
         .child(div().min_w(0).truncate().text_color(t.foreground).child(name))
         .child(div().flex_none().max_w(110).truncate().text_size(11).text_color(t.dim).child(dir)))
       .when(f.add > 0, (e) => e.child(div().text_size(11).text_color(t.ansi2).child(`+${f.add}`)))
