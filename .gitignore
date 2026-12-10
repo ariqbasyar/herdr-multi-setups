@@ -1,0 +1,11 @@
+# Only what we wrote is tracked; Herdr rewrites the rest on every start.
+/*
+!/.gitignore
+!/layouts/
+/layouts/*
+!/layouts/main-copy.json
+!/mods/
+/mods/*
+!/mods/repos/
+/mods/repos/*.d.ts
+/mods/repos/jsconfig.json
