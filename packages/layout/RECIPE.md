@@ -10,7 +10,7 @@ The same sheet look as Herdr's `main`: a 268 px sidebar (Spaces, then Agents, th
 
 ## How it behaves
 
-- Files: [file-explorer](https://github.com/stefanoginella/herdr-powertools/tree/main/packages/file-explorer), bare. Cmd-clicking a path in a terminal opens it via `editor-links`.
+- Files: [file-explorer](../file-explorer/RECIPE.md) (our fork, with Download…), bare. Cmd-clicking a path in a terminal opens it via `editor-links`.
 - Changes: [`repos`](../repos/RECIPE.md).
 - Agents: [mark-agents-unread](https://github.com/stefanoginella/herdr-powertools/tree/main/packages/mark-agents-unread) in place of the shipped list.
 - The bottom strip hosts [`pane-names`](../pane-names/RECIPE.md).
@@ -29,7 +29,7 @@ Shipped mods it keeps: `sheet-side` (top, spaces, foot), `sheet-tabs`, `sheet-pa
 
 ## Watch out
 
-- Needs these installed: repos, pane-names (this repo); gitview, file-explorer, editor-links, file-editor, git-diff, mark-agents-unread (their authors' repos).
+- Needs these installed: repos, pane-names, file-explorer (this repo); gitview, editor-links, file-editor, git-diff, mark-agents-unread (their authors' repos).
 - Installed as a symlink: a Herdr action that rewrites the layout file (`layout.set`) may replace the link with a plain file. Re-run `install.sh` after moving it back.
 
 ## Done when

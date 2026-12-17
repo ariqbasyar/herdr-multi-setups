@@ -1,0 +1,30 @@
+file-explorer, as forked in herdr-multi-setups
+
+This package is a modified copy of the file-explorer package of Herdr Power
+Tools (https://github.com/stefanoginella/herdr-powertools), commit
+5b698f57a68e86d279f06847f166fff4ce347603, licensed under the Apache License,
+Version 2.0 (see LICENSE in this folder). The upstream notice follows.
+
+Modifications by Muhammad Ariq Basyar, 2026: a "Download…" item in the
+right-click menu that copies the chosen files or folders to a folder picked
+on this computer (mods/file-explorer/download.js is new; menu.js, main.js and
+ops.js carry a "Modified" note where they were changed).
+
+---- Upstream NOTICE (the parts that apply to this package) ----
+
+Herdr Power Tools
+Copyright 2026 Stefano Ginella
+
+This repository includes files derived from Herdr (https://herdr.dev), which is
+licensed under the Apache License, Version 2.0:
+
+- packages/file-explorer/mods/file-explorer/main.js is a modified copy of Herdr's `files` mod
+  (version 0.1.21). It adds file type icons, a right-click menu and drag to move.
+
+This repository also includes the icons of Material Icon Theme
+(https://github.com/material-extensions/vscode-material-icon-theme, version
+5.40.0), which is licensed under the MIT License:
+
+- packages/file-explorer/mods/file-explorer/icons/*.svg are unmodified copies of its icons, and
+  packages/file-explorer/mods/file-explorer/icons/map.js is generated from its manifest. Its license
+  is in packages/file-explorer/mods/file-explorer/icons/LICENSE.
