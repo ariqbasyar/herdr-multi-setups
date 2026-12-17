@@ -29,3 +29,7 @@ Not mine, installed from their authors (follow their install steps):
 1. Install Herdr and the mods in the second table.
 2. Clone this repo anywhere and run `./install.sh`. It symlinks each package's `mods/<name>/` and `layouts/<name>.json` into `~/.config/herdr-app` (or `$HERDR_APP_HOME`), so edits here apply live. It never replaces a real file: move yours away first.
 3. In Herdr, Settings > Look, pick the `main-copy` layout.
+
+## License
+
+MIT, see [LICENSE](LICENSE), except `packages/file-explorer/`, which is Apache-2.0 (a fork; see its `LICENSE` and `NOTICE`).
