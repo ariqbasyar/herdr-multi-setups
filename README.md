@@ -10,6 +10,7 @@ In `packages/` (mine, except the one marked fork):
 |---|---|
 | [`repos`](packages/repos/RECIPE.md) | A VS Code-style Source Control panel: every git repo and worktree under the space's terminal folders, each collapsible, with stage, unstage, discard and commit. Hide repos you don't care about, per space. |
 | [`pane-names`](packages/pane-names/RECIPE.md) | Keeps a pane's name and its `hc` terminal's name in step: rename a pane and agents can find it with `hc`; start `hc run --name x` and the pane shows `x`. |
+| [`auto-resume`](packages/auto-resume/RECIPE.md) | After a reboot, Claude Code comes back in its panes with the same conversation (`claude --resume`), on this computer and on servers. A Claude hook plus a small mod. |
 | [`file-explorer`](packages/file-explorer/RECIPE.md) (fork) | Stefano Ginella's [file-explorer](https://github.com/stefanoginella/herdr-powertools/tree/main/packages/file-explorer) (Apache-2.0, see its `LICENSE` and `NOTICE`), plus **Download…** in the right-click menu: pick a folder on this computer and the files or folders are copied there, from remote machines too. |
 | [`layout`](packages/layout/RECIPE.md) | `main-copy`: Herdr's `main` layout with the panels above and the community mods below wired in. |
 

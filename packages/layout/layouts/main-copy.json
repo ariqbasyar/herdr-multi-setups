@@ -428,10 +428,24 @@
         },
         {
           "id": "work-bottom",
-          "type": "block",
-          "content": {
-            "mod": "pane-names"
-          },
+          "type": "row",
+          "resizable": false,
+          "children": [
+            {
+              "id": "pane-names",
+              "type": "block",
+              "content": {
+                "mod": "pane-names"
+              }
+            },
+            {
+              "id": "auto-resume",
+              "type": "block",
+              "content": {
+                "mod": "auto-resume"
+              }
+            }
+          ],
           "size": {
             "px": 8
           }
