@@ -248,10 +248,7 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "sheet-side",
-                "props": {
-                  "part": "agents"
-                }
+                "mod": "mark-agents-unread"
               },
               "size": {
                 "weight": 1
@@ -431,8 +428,10 @@
         },
         {
           "id": "work-bottom",
-          "type": "row",
-          "children": [],
+          "type": "block",
+          "content": {
+            "mod": "pane-names"
+          },
           "size": {
             "px": 8
           }

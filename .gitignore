@@ -1,11 +1,8 @@
-# Only what we wrote is tracked; Herdr rewrites the rest on every start.
-/*
-!/.gitignore
-!/layouts/
-/layouts/*
-!/layouts/main-copy.json
-!/mods/
-/mods/*
-!/mods/repos/
-/mods/repos/*.d.ts
-/mods/repos/jsconfig.json
+# Personal notes: machines, accounts, servers. Never published.
+.private.AGENTS.md
+
+# Herdr writes these into every mod folder on start.
+*.d.ts
+jsconfig.json
+
+.DS_Store
